@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>زلابيا &amp; دونتس | Zalabia &amp; Donuts</title>
 <meta name="description" content="منيو زلابيا &amp; دونتس: زلابيا، وافل، ميني بان كيك، قهوة ودونتس. مفتوح كل يوم ما عدا الجمعة من ١٠ صباحًا حتى منتصف الليل.">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/assets/brand/icon.png">
 <link rel="apple-touch-icon" href="/assets/brand/icon.png">
 <meta property="og:image" content="/assets/brand/share.jpg">
@@ -24,7 +24,7 @@
 <header class="top">
   <div class="wrap bar">
     <a class="name" href="#home"><img src="/assets/brand/icon.png" alt="" width="44" height="44"><span data-i18n="shop">زلابيا &amp; دونتس</span></a>
-    <button class="lang" type="button" id="lang">English</button>
+    <div class="actions"><button class="btn cartbtn" type="button" id="cartBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="count">0</b></button><button class="lang" type="button" id="lang">English</button></div>
   </div>
 </header>
 <nav class="tabs" id="tabs" aria-label="أقسام المنيو"><ul class="wrap" id="tabList"></ul></nav>
@@ -59,5 +59,39 @@
   </section>
 </main>
 <footer><div class="wrap" data-i18n="shop">زلابيا &amp; دونتس</div></footer>
+<button class="btn cartbar" type="button" id="cartBar" hidden></button>
+<dialog id="cart" aria-labelledby="cartTitle">
+  <div class="dhead"><h2 id="cartTitle" data-i18n="cart">السلة</h2><button class="lang" type="button" id="close" data-i18n="close">إغلاق</button></div>
+  <div class="dbody">
+    <p class="warn" id="dropped" data-i18n="dropped" hidden></p>
+    <div id="empty"><p data-i18n="emptyCart"></p><button class="btn" type="button" id="browse" data-i18n="browse"></button></div>
+    <div id="filled">
+      <ul id="rows"></ul>
+      <p class="warn" id="invalid" data-i18n="fixItems" hidden></p>
+      <p class="sum"><span data-i18n="subtotal"></span><span id="subtotal"></span></p>
+      <p class="sum"><span data-i18n="grand"></span><span id="grand"></span></p>
+      <button class="plain" type="button" id="clear" data-i18n="clear"></button>
+      <form id="order" novalidate>
+        <fieldset><legend data-i18n="method"></legend><label><input type="radio" name="method" value="pickup"><span data-i18n="pickup"></span></label><label><input type="radio" name="method" value="delivery"><span data-i18n="delivery"></span></label></fieldset>
+        <div id="deliveryBox" hidden>
+          <div class="locbox">
+            <p id="locStatus" role="status"></p>
+            <a id="mapLink" target="_blank" rel="noopener" data-i18n="viewMap" hidden></a>
+            <button class="plain" type="button" id="locate" data-i18n="locate"></button>
+          </div>
+          <label class="field"><span data-i18n="addressDetails"></span><textarea name="address" rows="3" maxlength="300"></textarea></label>
+          <p class="note" data-i18n="fulfil"></p>
+        </div>
+        <label class="field"><span data-i18n="yourName"></span><input type="text" name="name" maxlength="60" autocomplete="off"></label>
+        <label class="field"><span data-i18n="notes"></span><textarea name="notes" rows="2" maxlength="300"></textarea></label>
+        <p class="warn" id="closedNote" data-i18n="closedNow" hidden></p>
+        <p class="warn" id="error" role="alert"></p>
+        <button class="btn" type="submit" id="send" data-i18n="send"></button>
+        <button class="plain" type="button" id="copy" data-i18n="copy" hidden></button>
+        <p class="note" id="after" hidden><span data-i18n="after"></span> <a id="retryLink" target="_blank" rel="noopener" data-i18n="openWa"></a></p>
+      </form>
+    </div>
+  </div>
+</dialog>
 </body>
 </html>

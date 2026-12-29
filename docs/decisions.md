@@ -17,3 +17,13 @@
 
 ## Brand
 Colors: magenta #D51B70, black, yellow, turquoise. The red cast in the logo photos is not the brand color. The logo is cut from a photo; replace `public/assets/brand/` files when the original artwork is available.
+
+## Phase 4
+- The cart stores product ID, option and quantity only. Name, address and notes are never stored.
+- Message uses the approved Arabic type names (كلاسيك، محشي). Delivery orders state that the fee is not included.
+- Order links above 16,000 characters are not opened; the customer can copy the message.
+
+## Design and delivery update (replaces the earlier location rule)
+- Softer palette based on the brand magenta; list-style cards.
+- Choosing delivery asks the browser for the location; the message carries a Google Maps link. A typed address works instead or as well. Location is never stored.
+- The WhatsApp message is laid out as an order invoice.

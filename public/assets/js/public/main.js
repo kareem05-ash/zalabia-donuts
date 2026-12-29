@@ -1,6 +1,8 @@
 import { LINKS } from '../shared/config.js';
 import { TEXT } from '../shared/i18n.js';
 import { loadMenu } from './menu.js';
+import * as Cart from './cart.js';
+import { initCart, renderCart } from './cart-ui.js';
 import { PHOTOS } from '../../products/manifest.js';
 
 let menu = null;
@@ -27,7 +29,10 @@ function card(product, category, t) {
   const price = el('p', { className: 'price' });
   price.setAttribute('aria-live', 'polite');
 
+  const add = el('button', { type: 'button', className: 'add', textContent: t.add });
+  const option = () => (prices.length === 1 ? prices[0].option : chosen.get(id));
   const showPrice = () => {
+    add.disabled = !available || !option();
     const picked = prices.find(p => p.option === chosen.get(id));
     if (prices.length === 1) price.textContent = `${prices[0].price} ${t.egp}`;
     else if (picked) price.textContent = `\u2068${menu.options[picked.option][lang]}\u2069: ${picked.price} ${t.egp}`;
@@ -47,7 +52,15 @@ function card(product, category, t) {
     }
     body.append(group);
   }
-  body.append(price);
+  add.addEventListener('click', () => {
+    if (!available || !option()) return;
+    Cart.add(id, option());
+    renderCart();
+    add.textContent = t.added;
+    add.disabled = true; // guards against an accidental double tap
+    setTimeout(() => { add.textContent = t.add; add.disabled = false; showPrice(); }, 700);
+  });
+  body.append(price, add);
   return el('li', { className: available ? 'card' : 'card off' }, photo, body);
 }
 
@@ -91,6 +104,7 @@ function render() {
   $('lang').lang = lang === 'ar' ? 'en' : 'ar';
   $('tabs').setAttribute('aria-label', t.sections);
   renderMenu(t);
+  renderCart();
   $('links').replaceChildren(...Object.entries(LINKS)
     .filter(([, url]) => url.startsWith('https://'))
     .map(([key, url]) => el('li', {}, el('a', {
@@ -122,4 +136,5 @@ $('lang').addEventListener('click', () => {
   render();
 });
 addEventListener('scroll', markCurrent, { passive: true });
+initCart(() => ({ menu, lang }));
 load();
