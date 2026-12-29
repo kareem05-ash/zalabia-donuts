@@ -111,3 +111,15 @@ dialog[open]::backdrop{animation:fade .3s ease}
 @keyframes pop{from{transform:scale(0)}70%{transform:scale(1.15)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .success .plain{width:100%;min-height:50px;border-radius:99px}
+.add,.step{grid-area:4/1/auto/-1}
+.step{display:flex;align-items:center;justify-content:space-between;background:var(--brand-soft);border-radius:12px;padding:3px;animation:rise .25s ease}
+.step button{width:52px;min-height:44px;border:0;border-radius:10px;background:var(--brand);color:#fff;font-size:1.4rem;font-weight:800;cursor:pointer}
+.step b{color:var(--brand);font-size:1.15rem}
+.links a.social{gap:.55rem;background:var(--c);color:#fff}
+.social i{width:22px;height:22px;background:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
+.social.whatsapp{--c:#128C4B;--icon:url(../icons/whatsapp.svg)}
+.social.facebook{--c:#0866FF;--icon:url(../icons/facebook.svg)}
+.links a.social.instagram{--icon:url(../icons/instagram.svg);background:linear-gradient(45deg,#D9772B,#D62976 50%,#6A3FBF)}
+.social.maps{--c:#1A73E8;--icon:url(../icons/googlemaps.svg)}
+.links a.social.tiktok{--c:#000;--icon:url(../icons/tiktok.svg);border:1px solid #ffffff55}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.links a{width:100%}.links li:last-child:nth-child(odd){grid-column:1/-1}

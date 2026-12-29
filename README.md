@@ -2,7 +2,7 @@
 Static HTML, CSS and Vanilla JavaScript. No build step, no dependencies.
 
 ## Run locally
-    python3 -m http.server 8000 -d public
+    python -m http.server 8000 -d public
 Open http://localhost:8000 (opening index.html as a file will not work).
 
 ## Cloudflare Pages

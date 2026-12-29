@@ -27,3 +27,8 @@ Colors: magenta #D51B70, black, yellow, turquoise. The red cast in the logo phot
 - Softer palette based on the brand magenta; list-style cards.
 - Choosing delivery asks the browser for the location; the message carries a Google Maps link. A typed address works instead or as well. Location is never stored.
 - The WhatsApp message is laid out as an order invoice.
+
+## Latest requests
+- Name is required at checkout.
+- Cards show a counter once an item is in the cart.
+- TikTok links to tiktok.com until the shop page is supplied. Icons from Simple Icons (CC0).

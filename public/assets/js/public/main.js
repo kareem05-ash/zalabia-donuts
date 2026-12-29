@@ -19,6 +19,9 @@ const el = (tag, props = {}, ...kids) => {
 let lang = 'ar';
 try { if (localStorage.getItem('zd.lang') === 'en') lang = 'en'; } catch {}
 
+const syncers = new Map(); // product id -> refresh that card's add button or counter
+document.addEventListener('cartchange', () => syncers.forEach(sync => sync()));
+
 function card(product, category, t) {
   const { id, prices, available } = product;
   const name = product.name[lang];
@@ -33,8 +36,33 @@ function card(product, category, t) {
   if (available && !chosen.has(id)) chosen.set(id, prices.reduce((a, b) => (b.price < a.price ? b : a)).option);
   const add = el('button', { type: 'button', className: 'add', textContent: t.add });
   const option = () => (prices.length === 1 ? prices[0].option : chosen.get(id));
-  const showPrice = () => {
+  const less = el('button', { type: 'button', textContent: '−' });
+  const more = el('button', { type: 'button', textContent: '+' });
+  const qty = el('b');
+  qty.setAttribute('aria-live', 'polite');
+  less.setAttribute('aria-label', `${t.less}: ${name}`);
+  more.setAttribute('aria-label', `${t.more}: ${name}`);
+  const step = el('div', { className: 'step' }, less, qty, more);
+  let addedAt = 0;
+  // Shows the counter when the selected option is already in the cart.
+  const sync = () => {
+    const line = available && Cart.find(id, option());
+    add.hidden = !!line;
+    step.hidden = !line;
     add.disabled = !available || !option();
+    if (line) { qty.textContent = line.qty; more.disabled = line.qty >= Cart.MAX_QTY; }
+  };
+  syncers.set(id, sync);
+  const adjust = delta => {
+    const line = Cart.find(id, option());
+    if (!line || Date.now() - addedAt < 350) return; // ignores an accidental double tap on Add
+    if (line.qty + delta < 1) Cart.remove(line); else Cart.change(line, delta);
+    renderCart();
+  };
+  less.addEventListener('click', () => adjust(-1));
+  more.addEventListener('click', () => { adjust(1); bumpCart(); });
+  const showPrice = () => {
+    sync();
     const picked = prices.find(p => p.option === chosen.get(id));
     if (prices.length === 1) price.textContent = `${prices[0].price} ${t.egp}`;
     else if (picked) price.textContent = `\u2068${menu.options[picked.option][lang]}\u2069: ${picked.price} ${t.egp}`;
@@ -56,14 +84,12 @@ function card(product, category, t) {
   }
   add.addEventListener('click', () => {
     if (!available || !option()) return;
+    addedAt = Date.now();
     Cart.add(id, option());
     renderCart();
     bumpCart();
-    add.textContent = t.added;
-    add.disabled = true; // guards against an accidental double tap
-    setTimeout(() => { add.textContent = t.add; add.disabled = false; showPrice(); }, 700);
   });
-  body.append(price, add);
+  body.append(price, add, step);
   return el('li', { className: available ? 'card' : 'card off' }, photo, body);
 }
 
@@ -110,10 +136,8 @@ function render() {
   renderCart();
   $('links').replaceChildren(...Object.entries(LINKS)
     .filter(([, url]) => url.startsWith('https://'))
-    .map(([key, url]) => el('li', {}, el('a', {
-      className: key === 'whatsapp' ? 'btn main' : 'btn', href: url, textContent: t[key],
-      target: '_blank', rel: 'noopener noreferrer'
-    }))));
+    .map(([key, url]) => el('li', {}, el('a', { className: `btn social ${key}`, href: url, target: '_blank', rel: 'noopener noreferrer' },
+      el('i', { ariaHidden: 'true' }), el('span', { textContent: t[key] })))));
   markCurrent();
 }
 

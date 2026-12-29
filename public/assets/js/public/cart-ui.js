@@ -30,6 +30,7 @@ function locate() {
 }
 
 export function renderCart() {
+  document.dispatchEvent(new Event('cartchange'));
   const { menu, lang } = ctx();
   const t = TEXT[lang];
   const cart = menu ? Cart.resolve(menu) : null;
@@ -99,6 +100,7 @@ function send(event) {
   renderCart();
   const cart = menu && Cart.resolve(menu);
   if (!cart?.valid) return showError(Cart.lines.length ? 'fixItems' : 'emptyCart');
+  if (!order.name) { $('order').elements.name.focus(); return showError('needName'); }
   if (!order.method) return showError('needMethod');
   if (order.method === 'delivery' && !order.coords && !order.address) return showError(locState === 'busy' ? 'locating' : 'needAddress');
   showError('');
