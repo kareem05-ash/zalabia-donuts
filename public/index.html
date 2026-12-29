@@ -65,6 +65,14 @@
   <div class="dbody">
     <p class="warn" id="dropped" data-i18n="dropped" hidden></p>
     <div id="empty"><p data-i18n="emptyCart"></p><button class="btn" type="button" id="browse" data-i18n="browse"></button></div>
+    <div class="success" id="success" role="status" hidden>
+      <span class="tick" aria-hidden="true">✓</span>
+      <h2 data-i18n="okTitle"></h2>
+      <p data-i18n="after"></p>
+      <button class="btn" type="button" id="done" data-i18n="done"></button>
+      <button class="plain" type="button" id="more" data-i18n="addMore"></button>
+      <a id="retryLink" target="_blank" rel="noopener" data-i18n="openWa"></a>
+    </div>
     <div id="filled">
       <ul id="rows"></ul>
       <p class="warn" id="invalid" data-i18n="fixItems" hidden></p>
@@ -88,7 +96,6 @@
         <p class="warn" id="error" role="alert"></p>
         <button class="btn" type="submit" id="send" data-i18n="send"></button>
         <button class="plain" type="button" id="copy" data-i18n="copy" hidden></button>
-        <p class="note" id="after" hidden><span data-i18n="after"></span> <a id="retryLink" target="_blank" rel="noopener" data-i18n="openWa"></a></p>
       </form>
     </div>
   </div>

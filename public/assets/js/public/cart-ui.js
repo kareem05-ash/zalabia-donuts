@@ -6,6 +6,7 @@ const $ = id => document.getElementById(id);
 const make = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 let ctx = () => ({ menu: null, lang: 'ar' });
 let lastMessage = '';
+let sent = false; // true after WhatsApp was opened, until the customer chooses what to do next
 let coords = null; // kept in memory only, never saved
 let locState = 'idle';
 
@@ -39,7 +40,8 @@ export function renderCart() {
   $('cartBar').textContent = `${t.viewCart} (${count})${cart ? ` — ${cart.total} ${t.egp}` : ''}`;
   showLocation();
   $('empty').hidden = !!count;
-  $('filled').hidden = !count;
+  $('filled').hidden = !count || sent;
+  $('success').hidden = !count || !sent;
   $('dropped').hidden = !Cart.dropped;
   if (!cart) { $('rows').replaceChildren(make('li', { textContent: t.loading })); $('send').disabled = true; return; }
 
@@ -54,7 +56,10 @@ export function renderCart() {
       return b;
     };
     const option = product && line.option !== 'FIXED' && menu.options[line.option]?.[lang];
+    const thumb = make('img', { className: 'thumb', src: product?.image || '/assets/brand/icon.png', alt: '', width: 64, height: 64 });
+    thumb.addEventListener('error', () => { thumb.style.visibility = 'hidden'; });
     return make('li', { className: problem ? 'line bad' : 'line' },
+      thumb,
       make('strong', { textContent: title }),
       make('span', { textContent: option ? `${menu.categories.find(c => c.id === product.categoryId).optionLabel[lang]}: ${option}` : '' }),
       make('span', { textContent: problem ? t.problem[problem] : `${price} ${t.egp} × ${line.qty} = ${total} ${t.egp}` }),
@@ -89,7 +94,7 @@ function send(event) {
   const form = new FormData($('order'));
   const value = key => String(form.get(key) || '').trim();
   const order = { method: value('method'), coords, address: value('address'), name: value('name'), notes: value('notes') };
-  $('after').hidden = $('copy').hidden = true;
+  $('copy').hidden = true;
   Cart.load(); // another tab may have changed the cart
   renderCart();
   const cart = menu && Cart.resolve(menu);
@@ -101,19 +106,27 @@ function send(event) {
   try { lastMessage = buildMessage(cart, menu, lang, order); url = orderUrl(lastMessage); }
   catch (error) { console.warn(error); return showError('failed'); }
   if (url.length > MAX_URL) { $('copy').hidden = false; return showError('tooLong'); }
-  $('send').disabled = true;
-  setTimeout(renderCart, 2000);
   window.open(url, '_blank', 'noopener');
   $('retryLink').href = url;
-  $('after').hidden = false;
+  sent = true;
+  renderCart();
+  $('cart').scrollTop = 0;
+  $('done').focus();
 }
 
 function syncForm() {
   const form = $('order');
   const delivery = form.elements.method.value === 'delivery';
   $('deliveryBox').hidden = !delivery;
-  $('after').hidden = $('copy').hidden = true;
+  $('copy').hidden = true;
   showError('');
+}
+
+export function bumpCart() {
+  const button = $('cartBtn');
+  button.classList.remove('bump');
+  void button.offsetWidth; // restarts the animation
+  button.classList.add('bump');
 }
 
 export function initCart(context) {
@@ -132,6 +145,10 @@ export function initCart(context) {
   $('order').addEventListener('change', e => { if (e.target.name === 'method' && e.target.value === 'delivery' && !coords) locate(); });
   $('locate').addEventListener('click', locate);
   $('order').addEventListener('submit', send);
+  const reset = () => { Cart.clear(); $('order').reset(); coords = null; locState = 'idle'; syncForm(); };
+  $('done').addEventListener('click', () => { sent = false; reset(); renderCart(); $('cart').close(); });
+  $('more').addEventListener('click', () => $('cart').close());
+  $('cart').addEventListener('close', () => { sent = false; renderCart(); });
   $('copy').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(lastMessage); showError('copied'); } catch { showError('failed'); }
   });

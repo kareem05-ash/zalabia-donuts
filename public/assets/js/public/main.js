@@ -2,7 +2,7 @@ import { LINKS } from '../shared/config.js';
 import { TEXT } from '../shared/i18n.js';
 import { loadMenu } from './menu.js';
 import * as Cart from './cart.js';
-import { initCart, renderCart } from './cart-ui.js';
+import { initCart, renderCart, bumpCart } from './cart-ui.js';
 import { PHOTOS } from '../../products/manifest.js';
 
 let menu = null;
@@ -29,6 +29,8 @@ function card(product, category, t) {
   const price = el('p', { className: 'price' });
   price.setAttribute('aria-live', 'polite');
 
+  // Start on the cheapest option so the customer can add straight away.
+  if (available && !chosen.has(id)) chosen.set(id, prices.reduce((a, b) => (b.price < a.price ? b : a)).option);
   const add = el('button', { type: 'button', className: 'add', textContent: t.add });
   const option = () => (prices.length === 1 ? prices[0].option : chosen.get(id));
   const showPrice = () => {
@@ -56,6 +58,7 @@ function card(product, category, t) {
     if (!available || !option()) return;
     Cart.add(id, option());
     renderCart();
+    bumpCart();
     add.textContent = t.added;
     add.disabled = true; // guards against an accidental double tap
     setTimeout(() => { add.textContent = t.add; add.disabled = false; showPrice(); }, 700);
