@@ -1,16 +1,11 @@
 import { LINKS } from '../shared/config.js';
 import { TEXT } from '../shared/i18n.js';
+import { loadMenu } from './menu.js';
 import { PHOTOS } from '../../products/manifest.js';
 
-// Temporary layout sample (real names and prices). Phase 3 replaces it with the full menu.
-// Item: [id, Arabic, English, price, hasOptions]
-const SAMPLE = [
-  ['zalabia', 'زلابيا', 'Zalabia', [['zal-nutella', 'نوتيلا', 'Nutella', 40, true], ['zal-lotus', 'لوتس', 'Lotus', 40, true]]],
-  ['waffle', 'وافل', 'Waffle', [['waf-nutella', 'نوتيلا', 'Nutella', 45], ['waf-oreo', 'أوريو', 'Oreo', 50]]],
-  ['pancake', 'ميني بان كيك', 'Mini Pancake', [['pan-nutella', 'نوتيلا', 'Nutella', 50, true], ['pan-lotus', 'لوتس', 'Lotus', 50, true]]],
-  ['coffee', 'ركن القهوة', 'Coffee Corner', [['cof-turkish', 'قهوة تركي', 'Turkish Coffee', 25], ['cof-espresso', 'اسبريسو', 'Espresso', 40]]],
-  ['donuts', 'دونتس', 'Donuts', [['don-nutella', 'نوتيلا', 'Nutella', 35, true], ['don-lotus', 'لوتس', 'Lotus', 35, true]]]
-];
+let menu = null;
+let failed = false;
+const chosen = new Map(); // product id -> option code; survives language switches
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => {
@@ -22,15 +17,68 @@ const el = (tag, props = {}, ...kids) => {
 let lang = 'ar';
 try { if (localStorage.getItem('zd.lang') === 'en') lang = 'en'; } catch {}
 
-function card([id, ar, en, price, hasOptions], t) {
-  const name = lang === 'ar' ? ar : en;
-  const photo = el('div', { className: 'photo' });
-  photo.append(PHOTOS.has(id)
-    ? el('img', { src: `/assets/products/${id}.webp`, alt: name, loading: 'lazy', width: 600, height: 600 })
+function card(product, category, t) {
+  const { id, prices, available } = product;
+  const name = product.name[lang];
+  const photo = el('div', { className: 'photo' }, PHOTOS.has(id)
+    ? el('img', { src: product.image, alt: name, loading: 'lazy', width: 600, height: 600 })
     : t.photo);
-  const cost = `${hasOptions ? t.from : ''}${price} ${t.egp}`;
-  return el('li', { className: 'card' }, photo,
-    el('div', {}, el('h3', { textContent: name }), el('p', { className: 'price', textContent: cost })));
+  photo.querySelector('img')?.addEventListener('error', () => photo.replaceChildren(t.photo));
+  const price = el('p', { className: 'price' });
+  price.setAttribute('aria-live', 'polite');
+
+  const showPrice = () => {
+    const picked = prices.find(p => p.option === chosen.get(id));
+    if (prices.length === 1) price.textContent = `${prices[0].price} ${t.egp}`;
+    else if (picked) price.textContent = `\u2068${menu.options[picked.option][lang]}\u2069: ${picked.price} ${t.egp}`;
+    else price.textContent = `${t.from}${Math.min(...prices.map(p => p.price))} ${t.egp}`;
+  };
+  showPrice();
+
+  const body = el('div', { className: 'body' }, el('h3', { textContent: name }));
+  if (!available) body.append(el('p', { className: 'badge', textContent: t.unavailable }));
+  if (prices.length > 1) {
+    const group = el('fieldset', { disabled: !available },
+      el('legend', { textContent: category.optionLabel[lang] }));
+    for (const { option } of prices) {
+      const input = el('input', { type: 'radio', name: id, value: option, checked: chosen.get(id) === option });
+      input.addEventListener('change', () => { chosen.set(id, option); showPrice(); });
+      group.append(el('label', {}, input, el('span', { textContent: menu.options[option][lang] })));
+    }
+    body.append(group);
+  }
+  body.append(price);
+  return el('li', { className: available ? 'card' : 'card off' }, photo, body);
+}
+
+function renderMenu(t) {
+  if (!menu) {
+    const box = el('div', { className: 'status' }, el('p', { textContent: failed ? t.loadError : t.loading }));
+    if (failed) box.append(el('button', { type: 'button', className: 'btn', textContent: t.retry, onclick: load }));
+    $('tabList').replaceChildren();
+    $('sections').replaceChildren(box);
+    return;
+  }
+  $('tabList').replaceChildren(...menu.categories.map(c =>
+    el('li', {}, el('a', { href: `#${c.id}`, textContent: c.name[lang] }))));
+  $('sections').replaceChildren(...menu.categories.map(c => el('section', { className: 'cat', id: c.id },
+    el('h2', { textContent: c.name[lang] }),
+    ...(c.id === 'donuts' ? [el('p', { className: 'explain', textContent: t.donutNote })] : []),
+    el('ul', { className: 'grid' }, ...menu.products.filter(p => p.categoryId === c.id).map(p => card(p, c, t))))));
+}
+
+async function load() {
+  failed = false;
+  render();
+  try {
+    menu = await loadMenu();
+  } catch (error) {
+    console.warn(error);
+    failed = true;
+  }
+  render();
+  // Sections did not exist when the page opened, so follow a #category link now.
+  if (menu && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 
 function render() {
@@ -42,11 +90,7 @@ function render() {
   $('lang').textContent = t.switchTo;
   $('lang').lang = lang === 'ar' ? 'en' : 'ar';
   $('tabs').setAttribute('aria-label', t.sections);
-  const title = c => (lang === 'ar' ? c[1] : c[2]);
-  $('tabList').replaceChildren(...SAMPLE.map(c => el('li', {}, el('a', { href: `#${c[0]}`, textContent: title(c) }))));
-  $('sections').replaceChildren(...SAMPLE.map(c => el('section', { className: 'cat', id: c[0] },
-    el('h2', { textContent: title(c) }),
-    el('ul', { className: 'grid' }, ...c[3].map(p => card(p, t))))));
+  renderMenu(t);
   $('links').replaceChildren(...Object.entries(LINKS)
     .filter(([, url]) => url.startsWith('https://'))
     .map(([key, url]) => el('li', {}, el('a', {
@@ -78,4 +122,4 @@ $('lang').addEventListener('click', () => {
   render();
 });
 addEventListener('scroll', markCurrent, { passive: true });
-render();
+load();

@@ -22,7 +22,21 @@ h2{font-size:1.6rem;font-weight:900;margin-bottom:1rem}
 .card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--white)}
 .photo{aspect-ratio:1;display:grid;place-items:center;background:var(--mist);color:var(--muted);font-size:.85rem;text-align:center}
 .photo img{width:100%;height:100%;object-fit:contain;background:var(--white)}
-.card div:last-child{padding:.6rem .75rem .8rem}
+.card{display:flex;flex-direction:column}
+.body{display:flex;flex-direction:column;flex:1;gap:.4rem;padding:.6rem .6rem .8rem}
+.body .price{margin-top:auto}
+fieldset{border:0;display:grid;grid-template-columns:1fr 1fr;gap:.35rem;min-width:0}
+legend{font-size:.85rem;color:var(--muted);margin-bottom:.25rem}
+fieldset label{position:relative;display:grid}
+fieldset input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+fieldset span{display:grid;place-items:center;min-height:44px;border:2px solid var(--line);border-radius:10px;font-weight:700;font-size:.85rem;text-align:center;pointer-events:none}
+fieldset input:checked+span{background:var(--black);border-color:var(--black);color:var(--yellow)}
+fieldset input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
+.off .photo,.off fieldset{opacity:.45;filter:grayscale(1)}
+.off input{cursor:not-allowed}
+.badge{align-self:start;background:var(--black);color:var(--white);border-radius:999px;padding-inline:.7rem;font-size:.85rem;font-weight:700}
+.status{padding-block:3rem;text-align:center;display:grid;gap:1rem;justify-items:center}
+.status .btn{border:0}
 .card h3{font-size:1rem;line-height:1.4}
 .price{color:var(--pink);font-weight:800}
 .contact{background:var(--black);color:var(--white);margin-top:2.5rem;padding-block:2rem}
@@ -35,3 +49,4 @@ dt{font-weight:700}
 .links a{border:2px solid var(--teal);color:var(--white)}
 .links a.main{background:var(--yellow);border-color:var(--yellow);color:var(--black)}
 footer{background:var(--black);color:var(--yellow);border-top:6px solid var(--pink);text-align:center;font-weight:800;padding-block:1rem calc(1rem + env(safe-area-inset-bottom))}
+.explain{margin-bottom:1rem}

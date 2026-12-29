@@ -12,5 +12,6 @@ Build command: none. Build output directory: `public`.
 All 51 products have a temporary image. Overwrite each one with your photo under the same name; see `docs/product-images.md`.
 
 ## Status
-Phase 2 done: layout, Arabic/English, hours, links, sample cards. Admin is a placeholder.
+Phase 3 done: full menu (51 products, 118 prices) with size, piece and type selection. No cart yet. Admin is a placeholder.
+Menu data is in `public/assets/data/menu.json` until Google Sheets (Phase 5). Set `"available": false` there to preview an unavailable product.
 Decisions: `docs/decisions.md`. Font: Cairo (SIL OFL, licence in `public/assets/fonts`).
