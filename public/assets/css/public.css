@@ -123,3 +123,7 @@ dialog[open]::backdrop{animation:fade .3s ease}
 .social.maps{--c:#1A73E8;--icon:url(../icons/googlemaps.svg)}
 .links a.social.tiktok{--c:#000;--icon:url(../icons/tiktok.svg);border:1px solid #ffffff55}
 .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.links a{width:100%}.links li:last-child:nth-child(odd){grid-column:1/-1}
+.jump{position:fixed;inset-inline-end:.75rem;bottom:calc(.75rem + env(safe-area-inset-bottom));z-index:6;display:grid;gap:.5rem;animation:rise .25s ease}
+.jump button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--brand);box-shadow:var(--shadow);display:grid;place-items:center;cursor:pointer}
+.jump svg{width:22px;height:22px}
+body:has(.cartbar:not([hidden])) .jump{bottom:calc(5rem + env(safe-area-inset-bottom))}

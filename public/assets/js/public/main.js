@@ -132,6 +132,8 @@ function render() {
   $('lang').textContent = t.switchTo;
   $('lang').lang = lang === 'ar' ? 'en' : 'ar';
   $('tabs').setAttribute('aria-label', t.sections);
+  $('toTop').setAttribute('aria-label', t.toTop);
+  $('toBottom').setAttribute('aria-label', t.toBottom);
   renderMenu(t);
   renderCart();
   $('links').replaceChildren(...Object.entries(LINKS)
@@ -165,3 +167,13 @@ $('lang').addEventListener('click', () => {
 addEventListener('scroll', markCurrent, { passive: true });
 initCart(() => ({ menu, lang }));
 load();
+
+// Scroll shortcuts: shown once the visitor has scrolled; the down arrow hides at the footer.
+function showJump() {
+  $('jump').hidden = scrollY < 300;
+  $('toBottom').hidden = innerHeight + scrollY >= document.documentElement.scrollHeight - 80;
+}
+$('toTop').addEventListener('click', () => scrollTo({ top: 0 }));
+$('toBottom').addEventListener('click', () => scrollTo({ top: document.documentElement.scrollHeight }));
+addEventListener('scroll', showJump, { passive: true });
+showJump();

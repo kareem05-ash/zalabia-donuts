@@ -3,6 +3,6 @@ export const LINKS = {
   whatsapp: 'https://wa.me/201125263455',
   facebook: 'https://www.facebook.com/share/1CscvWboAY/',
   instagram: 'https://www.instagram.com/zalabia_and_donuts?bqrl=MXNhYjllYTd6amc5aA==',
-  maps: 'https://goo.gl/maps/qtUE1mKXpb6RHPuj7',
-  tiktok: 'https://www.tiktok.com/' // TikTok home for now; replace with the shop's page
+  tiktok: 'https://www.tiktok.com/', // TikTok home for now; replace with the shop's page
+  maps: 'https://goo.gl/maps/qtUE1mKXpb6RHPuj7'
 };
