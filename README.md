@@ -9,7 +9,7 @@ Open http://localhost:8000 (opening index.html as a file will not work).
 Build command: none. Build output directory: `public`.
 
 ## Product photos
-Add `public/assets/products/<id>.webp` (square, about 600 px, under 60 KB), then list the ID in `manifest.js`.
+All 51 products have a temporary image. Overwrite each one with your photo under the same name; see `docs/product-images.md`.
 
 ## Status
 Phase 2 done: layout, Arabic/English, hours, links, sample cards. Admin is a placeholder.
