@@ -15,5 +15,5 @@
 - Delivery: customer types the address, or chooses to share the location in the WhatsApp chat. The site never reads device location.
 - Staff set the fee after receiving the location. The message shows the items total and says the delivery fee is not included.
 
-## Brand (from the shop logo card)
-Red, deep red, yellow and blue replace the earlier magenta, black and turquoise. The logo is cut from a photo; replace `public/assets/brand/` files when the original artwork is available.
+## Brand
+Colors: magenta #D51B70, black, yellow, turquoise. The red cast in the logo photos is not the brand color. The logo is cut from a photo; replace `public/assets/brand/` files when the original artwork is available.
