@@ -1,6 +1,6 @@
 // Public values only. Never put passwords, tokens or sheet IDs here.
 // Paste the Apps Script Web app URL (ends with /exec). See docs/google-sheets.md.
-export const MENU_API = 'https://script.google.com/macros/s/AKfycbx70bq2XrvBcK-pU3iuAiRJZeNmSaErH7xIOVWiMsYUCeUfRZpNLkUKQVHptAz3V--9Sg/exec'
+export const MENU_API = 'https://script.google.com/macros/s/AKfycbzqCAFzObMbfPriZ_q98vUIdLxiYY9gnrr_4UK5Yl0ybUUGKRgLQoHXtUy6duf8WvX8/exec'
 
 export const LINKS = {
   whatsapp: 'https://wa.me/201125263455',
