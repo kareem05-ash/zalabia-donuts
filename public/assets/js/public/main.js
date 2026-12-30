@@ -1,12 +1,18 @@
 import { LINKS } from '../shared/config.js';
 import { TEXT } from '../shared/i18n.js';
-import { loadMenu } from './menu.js';
+import { fetchMenu, cachedMenu } from './menu.js';
 import * as Cart from './cart.js';
 import { initCart, renderCart, bumpCart } from './cart-ui.js';
 import { PHOTOS } from '../../products/manifest.js';
 
 let menu = null;
 let failed = false;
+let stale = false; // true while saved data is shown because the last request failed
+let live = false;
+let savedAt = 0;
+let checkedAt = 0;
+let busy = false;
+let priceChanged = false;
 const chosen = new Map(); // product id -> option code; survives language switches
 
 const $ = id => document.getElementById(id);
@@ -109,18 +115,52 @@ function renderMenu(t) {
     el('ul', { className: 'grid' }, ...menu.products.filter(p => p.categoryId === c.id).map(p => card(p, c, t))))));
 }
 
-async function load() {
-  failed = false;
-  render();
-  try {
-    menu = await loadMenu();
-  } catch (error) {
-    console.warn(error);
-    failed = true;
+function renderStatus() {
+  const t = TEXT[lang];
+  const date = new Date(savedAt).toLocaleString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { timeZone: 'Africa/Cairo', dateStyle: 'medium', timeStyle: 'short' });
+  const message = menu && stale ? `${t.stale} ${date}` : menu && !live ? t.updating : priceChanged ? t.priceChanged : '';
+  $('banner').hidden = !message;
+  $('bannerText').textContent = message;
+  $('bannerRetry').hidden = !stale;
+  $('bannerRetry').textContent = t.retry;
+  $('staleNote').hidden = !stale && live;
+  $('staleNote').textContent = stale ? `${t.stale} ${date}` : t.updating;
+}
+
+function apply(next) {
+  if (JSON.stringify(next) === JSON.stringify(menu)) return;
+  const first = !menu;
+  if (menu) {
+    const before = Cart.resolve(menu).rows, after = Cart.resolve(next).rows;
+    priceChanged = before.some((r, i) => r.price && after[i].price && r.price !== after[i].price);
   }
+  menu = next;
   render();
   // Sections did not exist when the page opened, so follow a #category link now.
-  if (menu && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  if (first && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+
+async function load() {
+  if (busy) return;
+  busy = true;
+  if (!menu) { failed = false; render(); }
+  try {
+    const result = await fetchMenu();
+    stale = false; live = true; savedAt = Date.now();
+    apply(result.menu);
+  } catch (error) {
+    console.warn(error);
+    if (menu) { stale = true; live = false; }
+    else { failed = true; render(); }
+  }
+  busy = false;
+  checkedAt = Date.now();
+  renderStatus();
+}
+
+// Refreshes when the data is older than maxAge and the page is visible.
+function refresh(maxAge) {
+  if (document.visibilityState === 'visible' && Date.now() - checkedAt >= maxAge) load();
 }
 
 function render() {
@@ -140,6 +180,7 @@ function render() {
     .filter(([, url]) => url.startsWith('https://'))
     .map(([key, url]) => el('li', {}, el('a', { className: `btn social ${key}`, href: url, target: '_blank', rel: 'noopener noreferrer' },
       el('i', { ariaHidden: 'true' }), el('span', { textContent: t[key] })))));
+  renderStatus();
   markCurrent();
 }
 
@@ -165,8 +206,15 @@ $('lang').addEventListener('click', () => {
   render();
 });
 addEventListener('scroll', markCurrent, { passive: true });
-initCart(() => ({ menu, lang }));
+$('bannerRetry').addEventListener('click', load);
+initCart(() => ({ menu, lang }), () => refresh(60_000));
+const saved = cachedMenu();
+if (saved) { menu = saved.menu; savedAt = saved.savedAt; }
+render();
 load();
+setInterval(() => refresh(300_000 - 1000), 30_000);
+document.addEventListener('visibilitychange', () => refresh(300_000));
+addEventListener('online', load);
 
 // Scroll shortcuts: shown once the visitor has scrolled; the down arrow hides at the footer.
 function showJump() {

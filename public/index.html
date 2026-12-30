@@ -40,6 +40,7 @@
   </section>
   <div class="wrap" id="menu">
     <noscript><p class="preview">فعّل JavaScript لعرض المنيو. Enable JavaScript to view the menu.</p></noscript>
+    <div class="banner" id="banner" role="status" hidden><span id="bannerText"></span> <button type="button" class="btn" id="bannerRetry" hidden></button></div>
     <div id="sections"></div>
   </div>
   <section class="contact" id="contact">
@@ -95,7 +96,8 @@
         <label class="field"><span data-i18n="notes"></span><textarea name="notes" rows="2" maxlength="300"></textarea></label>
         <p class="warn" id="closedNote" data-i18n="closedNow" hidden></p>
         <p class="warn" id="error" role="alert"></p>
-        <button class="btn" type="submit" id="send" data-i18n="send"></button>
+        <p class="note" id="staleNote" role="status" hidden></p>
+          <button class="btn" type="submit" id="send" data-i18n="send"></button>
         <button class="plain" type="button" id="copy" data-i18n="copy" hidden></button>
       </form>
     </div>

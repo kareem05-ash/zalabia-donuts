@@ -7,7 +7,7 @@ export const TEXT = {
     browse: 'تصفح المنيو',
     hours: 'مواعيد العمل', openDays: 'السبت – الخميس', openTime: '10:00 صباحًا – 12:00 منتصف الليل',
     friday: 'الجمعة', closed: 'مغلق', contact: 'تواصل معنا', sections: 'أقسام المنيو',
-    photo: 'صورة قريبًا', unavailable: 'غير متاح', donutNote: 'المحشي: دونتس بحشوة من الداخل، وسعره أعلى من الكلاسيك.', loading: 'جارٍ تحميل المنيو…', loadError: 'تعذر تحميل المنيو. تحقق من الاتصال وحاول مرة أخرى.', retry: 'إعادة المحاولة', from: 'من ', egp: 'ج.م',
+    photo: 'صورة قريبًا', unavailable: 'غير متاح', donutNote: 'المحشي: دونتس بحشوة من الداخل، وسعره أعلى من الكلاسيك.', loading: 'جارٍ تحميل المنيو…', loadError: 'تعذر تحميل المنيو. تحقق من الاتصال وحاول مرة أخرى.', retry: 'إعادة المحاولة', updating: 'جارٍ تحديث المنيو…', priceChanged: 'تم تحديث أسعار في سلتك. راجع الإجمالي قبل الإرسال.', stale: 'تعذر تحميل أحدث البيانات. المعروض منيو محفوظ وقد تكون الأسعار تغيرت. آخر تحديث:', from: 'من ', egp: 'ج.م',
     whatsapp: 'واتساب', facebook: 'فيسبوك', instagram: 'إنستجرام', maps: 'الموقع على الخريطة', tiktok: 'تيك توك'
   },
   en: {
@@ -18,7 +18,7 @@ export const TEXT = {
     browse: 'Browse the menu',
     hours: 'Opening hours', openDays: 'Saturday – Thursday', openTime: '10:00 AM – 12:00 midnight',
     friday: 'Friday', closed: 'Closed', contact: 'Contact us', sections: 'Menu sections',
-    photo: 'Photo coming soon', unavailable: 'Unavailable', donutNote: 'Stuffed donuts have a filling inside and cost more than Classic.', loading: 'Loading the menu…', loadError: 'The menu could not be loaded. Check your connection and try again.', retry: 'Try again', from: 'From ', egp: 'EGP',
+    photo: 'Photo coming soon', unavailable: 'Unavailable', donutNote: 'Stuffed donuts have a filling inside and cost more than Classic.', loading: 'Loading the menu…', loadError: 'The menu could not be loaded. Check your connection and try again.', retry: 'Try again', updating: 'Updating the menu…', priceChanged: 'Prices in your cart have changed. Check the total before sending.', stale: 'Latest data could not be loaded. This is a saved menu and prices may have changed. Last updated:', from: 'From ', egp: 'EGP',
     whatsapp: 'WhatsApp', facebook: 'Facebook', instagram: 'Instagram', maps: 'Find us on the map', tiktok: 'TikTok'
   }
 };

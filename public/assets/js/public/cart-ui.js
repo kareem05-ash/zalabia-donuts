@@ -131,10 +131,10 @@ export function bumpCart() {
   button.classList.add('bump');
 }
 
-export function initCart(context) {
+export function initCart(context, onOpen) {
   ctx = context;
   Cart.load();
-  const open = () => { $('closedNote').hidden = !isClosed(); renderCart(); $('cart').showModal(); };
+  const open = () => { onOpen(); $('closedNote').hidden = !isClosed(); renderCart(); $('cart').showModal(); };
   $('cartBtn').addEventListener('click', open);
   $('cartBar').addEventListener('click', open);
   $('close').addEventListener('click', () => $('cart').close());

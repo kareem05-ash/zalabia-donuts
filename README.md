@@ -12,6 +12,5 @@ Build command: none. Build output directory: `public`.
 All 51 products have a temporary image. Overwrite each one with your photo under the same name; see `docs/product-images.md`.
 
 ## Status
-Phase 4 done: full menu, cart and WhatsApp ordering (pickup or delivery). Admin is a placeholder.
-Menu data is in `public/assets/data/menu.json` until Google Sheets (Phase 5). Set `"available": false` there to preview an unavailable product.
+Phase 5: the menu comes from Google Sheets through Apps Script. **Set `MENU_API` in `public/assets/js/shared/config.js` before pushing, or the site shows a load error.** Setup: `docs/google-sheets.md`. Admin is still a placeholder.
 Decisions: `docs/decisions.md`. Font: Cairo (SIL OFL, licence in `public/assets/fonts`).
