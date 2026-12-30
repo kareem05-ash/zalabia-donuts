@@ -1,3 +1,4 @@
+import { tag, applySearch } from './search.js';
 import { LINKS } from '../shared/config.js';
 import { TEXT } from '../shared/i18n.js';
 import { fetchMenu, cachedMenu } from './menu.js';
@@ -105,6 +106,7 @@ function renderMenu(t) {
     if (failed) box.append(el('button', { type: 'button', className: 'btn', textContent: t.retry, onclick: load }));
     $('tabList').replaceChildren();
     $('sections').replaceChildren(box);
+    applySearch(lang);
     return;
   }
   $('tabList').replaceChildren(...menu.categories.map(c =>
@@ -112,7 +114,8 @@ function renderMenu(t) {
   $('sections').replaceChildren(...menu.categories.map(c => el('section', { className: 'cat', id: c.id },
     el('h2', { textContent: c.name[lang] }),
     ...(c.id === 'donuts' ? [el('p', { className: 'explain', textContent: t.donutNote })] : []),
-    el('ul', { className: 'grid' }, ...menu.products.filter(p => p.categoryId === c.id).map(p => card(p, c, t))))));
+    el('ul', { className: 'grid' }, ...menu.products.filter(p => p.categoryId === c.id).map(p => tag(card(p, c, t), p, c))))));
+  applySearch(lang);
 }
 
 function renderStatus() {
