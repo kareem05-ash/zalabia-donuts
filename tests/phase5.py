@@ -22,7 +22,8 @@ server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Qui
 threading.Thread(target=server.serve_forever, daemon=True).start()
 base = f'http://127.0.0.1:{server.server_port}'
 state = {'body': json.dumps({'ok': True, 'data': good})}
-config = open('public/assets/js/shared/config.js').read().replace("MENU_API = ''", "MENU_API = '/api'")
+import re
+config = re.sub(r"MENU_API = '.*'", "MENU_API = '/api'", open('public/assets/js/shared/config.js').read())
 def api(route):
     if state['body'] is None: route.abort()
     else: route.fulfill(body=state['body'], content_type='application/json')

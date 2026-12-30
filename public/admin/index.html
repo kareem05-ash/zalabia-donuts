@@ -1,5 +1,17 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>لوحة التحكم</title></head>
-<body><p>لوحة التحكم لم تُنفّذ بعد. The admin dashboard is not built yet (Phase 6).</p></body>
-</html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Zalabia &amp; Donuts Admin</title><link rel="icon" href="/assets/brand/icon.webp"><link rel="stylesheet" href="/assets/css/tokens.css"><link rel="stylesheet" href="/assets/css/base.css"><link rel="stylesheet" href="/assets/css/admin.css"><script type="module" src="/assets/js/admin/admin.js"></script></head>
+<body>
+<header class="top"><div class="wrap bar"><span class="name"><img src="/assets/brand/icon.webp" alt="" width="44" height="44"><span>Zalabia &amp; Donuts</span></span><div class="actions"><button class="lang" id="lang" type="button">English</button><button class="lang" id="logout" type="button" data-t="logout" hidden></button></div></div></header>
+<main class="wrap">
+<form id="login" class="panel"><img src="/assets/brand/logo.webp" alt="" width="120" height="118"><h1 data-t="title"></h1><label><span data-t="user"></span><input id="user" autocomplete="username" maxlength="64" required></label><label><span data-t="pass"></span><input id="pass" type="password" autocomplete="current-password" maxlength="128" required></label><button class="btn" data-t="login"></button></form>
+<section id="app" hidden>
+<div class="hello"><h1 id="hello"></h1><p data-t="sub"></p></div>
+<dl id="stats"></dl>
+<div class="tools"><input id="search" type="search"><select id="filter"></select><button class="lang" id="reload" type="button" data-t="reload"></button></div>
+<div id="list"></div>
+</section>
+</main>
+<div id="msg" role="status"></div>
+<dialog id="ask"><p></p><form method="dialog"><button class="lang" value="no" data-t="cancel"></button><button class="btn" value="yes" data-t="ok"></button></form></dialog>
+</body></html>
