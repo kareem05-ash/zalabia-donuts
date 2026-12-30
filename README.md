@@ -5,8 +5,13 @@ Static HTML, CSS and Vanilla JavaScript. No build step, no dependencies.
     python3 -m http.server 8000 -d public
 Open http://localhost:8000 (opening index.html as a file will not work).
 
-## Cloudflare Pages
-Build command: none. Build output directory: `public`.
+## Cloudflare Workers Builds
+Static assets only, configured in `wrangler.jsonc` (serves `public/`, including `_headers`). Build command: none.
+
+- `main`: deploy command `npx wrangler deploy`.
+- Other branches: preview command `npx wrangler preview` (needs the `previews` block).
+
+Preview URLs are switched on in the dashboard (the Worker's Domains tab) and are public.
 
 ## Product photos
 All 51 products have a temporary image. Overwrite each one with your photo under the same name; see `docs/product-images.md`.
